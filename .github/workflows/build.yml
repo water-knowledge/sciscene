@@ -3,6 +3,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      release:
+        description: Put the files into a draft release, for a person to check and publish
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -41,11 +46,20 @@ jobs:
             dist/*.dmg
             dist/latest*.yml
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.release
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with: { path: out, merge-multiple: true }
       - uses: softprops/action-gh-release@v2
-        with: { draft: true, files: out/* }
+        with:
+          draft: true
+          tag_name: v${{ steps.v.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: SciScene ${{ steps.v.outputs.version }}
+          body_path: RELEASE_NOTES.md
+          files: out/*

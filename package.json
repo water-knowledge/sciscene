@@ -99,7 +99,9 @@
         }
       ],
       "artifactName": "SciScene-${version}-macOS.${ext}",
-      "identity": "-"
+      "identity": "-",
+      "hardenedRuntime": false,
+      "timestamp": "none"
     },
     "publish": [
       {

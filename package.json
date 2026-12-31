@@ -88,7 +88,7 @@
       "executableName": "sciscene"
     },
     "mac": {
-      "icon": "icon.png",
+      "icon": "icon.icns",
       "category": "public.app-category.graphics-design",
       "target": [
         {
@@ -99,7 +99,7 @@
         }
       ],
       "artifactName": "SciScene-${version}-macOS.${ext}",
-      "identity": null
+      "identity": "-"
     },
     "publish": [
       {

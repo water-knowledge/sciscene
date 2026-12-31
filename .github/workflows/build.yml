@@ -1,0 +1,51 @@
+name: Build desktop apps
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: ubuntu-latest, cmd: 'dist:win' }
+          - { name: Linux, os: ubuntu-latest, cmd: 'dist:linux' }
+          - { name: macOS, os: macos-latest, cmd: 'dist:mac' }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - if: matrix.name == 'Windows'
+        run: sudo apt-get update && sudo apt-get install -y nsis
+      - if: matrix.name == 'Linux'
+        run: xvfb-run -a npm test -- --no-sandbox
+      - run: npm run ${{ matrix.cmd }}
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - if: matrix.name != 'Windows'
+        run: cd dist && for f in *.AppImage *.deb *.dmg; do [ -f "$f" ] && shasum -a 256 "$f" >> SHA256SUMS-${{ matrix.name }}.txt; done; true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            dist/*.exe
+            dist/SHA256SUMS-*.txt
+            dist/*.zip
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.dmg
+            dist/latest*.yml
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with: { draft: true, files: out/* }

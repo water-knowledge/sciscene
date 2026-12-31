@@ -1,0 +1,123 @@
+{
+  "name": "sciscene",
+  "productName": "SciScene",
+  "version": "1.0.0",
+  "description": "Editor for graphical abstracts, scientific figures, diagrams, maps, posters and infographics",
+  "author": {
+    "name": "Sorush Davar",
+    "email": "rouhollahdavarpanah@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/water-knowledge/sciscene",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "electron tests/run.js",
+    "licences": "node tools/licences.js",
+    "dist:win": "bash tools/windows.sh",
+    "dist:linux": "electron-builder --linux --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.water-knowledge.sciscene",
+    "productName": "SciScene",
+    "copyright": "Copyright 2026 Sorush Davar",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "updater.js",
+      "updater-LICENSE.txt",
+      "icon.png",
+      "app/**/*",
+      "LICENSE",
+      "Licenses.txt"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "fa"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "sciscene",
+          "simplifig",
+          "scifig"
+        ],
+        "name": "SciScene project",
+        "description": "SciScene project",
+        "mimeType": "application/x-sciscene",
+        "role": "Editor",
+        "icon": "icon.ico"
+      }
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "SciScene-${version}-Windows.${ext}",
+      "extraResources": [
+        {
+          "from": "app-update.yml",
+          "to": "app-update.yml"
+        }
+      ]
+    },
+    "linux": {
+      "icon": "icon.png",
+      "category": "Graphics",
+      "maintainer": "Sorush Davar <rouhollahdavarpanah@users.noreply.github.com>",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "artifactName": "SciScene-${version}-Linux.${ext}",
+      "executableName": "sciscene"
+    },
+    "mac": {
+      "icon": "icon.png",
+      "category": "public.app-category.graphics-design",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "SciScene-${version}-macOS.${ext}",
+      "identity": null
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "water-knowledge",
+        "repo": "sciscene",
+        "releaseType": "draft"
+      }
+    ],
+    "extraFiles": [
+      {
+        "from": "Licenses.txt",
+        "to": "Licenses.txt"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/water-knowledge/sciscene.git"
+  }
+}

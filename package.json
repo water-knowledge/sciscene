@@ -74,6 +74,12 @@
           "from": "app-update.yml",
           "to": "app-update.yml"
         }
+      ],
+      "extraFiles": [
+        {
+          "from": "Licenses.txt",
+          "to": "Licenses.txt"
+        }
       ]
     },
     "linux": {
@@ -85,7 +91,13 @@
         "deb"
       ],
       "artifactName": "SciScene-${version}-Linux.${ext}",
-      "executableName": "sciscene"
+      "executableName": "sciscene",
+      "extraFiles": [
+        {
+          "from": "Licenses.txt",
+          "to": "Licenses.txt"
+        }
+      ]
     },
     "mac": {
       "icon": "icon.icns",
@@ -101,7 +113,13 @@
       "artifactName": "SciScene-${version}-macOS.${ext}",
       "identity": "-",
       "hardenedRuntime": false,
-      "timestamp": "none"
+      "timestamp": "none",
+      "extraResources": [
+        {
+          "from": "Licenses.txt",
+          "to": "Licenses.txt"
+        }
+      ]
     },
     "publish": [
       {
@@ -109,12 +127,6 @@
         "owner": "water-knowledge",
         "repo": "sciscene",
         "releaseType": "draft"
-      }
-    ],
-    "extraFiles": [
-      {
-        "from": "Licenses.txt",
-        "to": "Licenses.txt"
       }
     ]
   },

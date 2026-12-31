@@ -1,6 +1,11 @@
-# SciScene 1.0.0
+# SciScene 1.0.1
 
-The first public release. SciScene draws scientific figures, graphical abstracts, diagrams, charts and maps on your own computer. It is free and open source.
+A repair of the first public release. Everyone who has 1.0.0 should update.
+
+- After long work with the sliders in one session, the editor could stop working until the program was started again. This is repaired and has a test of its own.
+- Closing the formula window during its preview no longer causes an error.
+
+SciScene draws scientific figures, graphical abstracts, diagrams, charts and maps on your own computer. It is free and open source.
 
 - 954 objects with scientific settings, 12,980 icons under open licences and 122 templates
 - Charts with computed statistics, molecules from SMILES, formulas from LaTeX, maps from your own files
@@ -12,11 +17,11 @@ The first public release. SciScene draws scientific figures, graphical abstracts
 
 ## Windows
 
-Download `SciScene-1.0.0-Windows-Setup.exe` and open it. Windows may say that the publisher is unknown, because the program has no paid signature yet. Compare the file with `SHA256SUMS-Windows.txt`, then choose More info and Run anyway. Test versions, also those named Simplifig, are replaced and their projects stay.
+Download `SciScene-1.0.1-Windows-Setup.exe` and open it. Windows may say that the publisher is unknown, because the program has no paid signature yet. Compare the file with `SHA256SUMS-Windows.txt`, then choose More info and Run anyway. Test versions, also those named Simplifig, are replaced and their projects stay.
 
 ## Linux
 
-`SciScene-1.0.0-Linux.AppImage` runs without installing, after you allow it to run as a program. For Debian and Ubuntu there is a `.deb` file.
+`SciScene-1.0.1-Linux.AppImage` runs without installing, after you allow it to run as a program. For Debian and Ubuntu there is a `.deb` file.
 
 ## macOS, experimental
 

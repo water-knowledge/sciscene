@@ -1,6 +1,6 @@
 /* The program around the editor: menus, start screen, projects, rulers and guides, colour picker, settings, first steps */
 {
-const E=SF.E,{H,T,nn,dlg,say,store}=E,{esc,HH,ui,palOf,wbox,uid}=SF,c=E.cmd,$=i=>document.getElementById(i),P=()=>E.P(),clone=o=>JSON.parse(JSON.stringify(o)),VER='1.0.0';
+const E=SF.E,{H,T,nn,dlg,say,store}=E,{esc,HH,ui,palOf,wbox,uid}=SF,c=E.cmd,$=i=>document.getElementById(i),P=()=>E.P(),clone=o=>JSON.parse(JSON.stringify(o)),VER='1.0.1';
 SF.LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sfG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12a5a0"/><stop offset="1" stop-color="#0a4f73"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#sfG)"/><g fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"><path d="M12 23V18A6 6 0 0 1 18 12H23M41 12H46A6 6 0 0 1 52 18V23M52 41V46A6 6 0 0 1 46 52H41M23 52H18A6 6 0 0 1 12 46V41"/></g><path d="M23.500 38L33 25L42 36" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="24" r="7" fill="#ffc145"/><circle cx="23" cy="39" r="5" fill="#ff7a59"/><circle cx="42.500" cy="37.500" r="5" fill="#8fe3dd"/></svg>';
 const stage=$('stage'),mac=/Mac/.test(navigator.platform);
 

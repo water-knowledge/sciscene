@@ -50,6 +50,9 @@
   await t('drop: a table becomes a chart, not a map', async () => { E.loadDoc(doc([])); await drop(new File(['Treatment,Yield\nA,10\nB,20'], 'results.csv', { type: 'text/csv' })); return E.P().items.some(i => SF.O[i.type]?.g === 'chart') || document.getElementById('toast').textContent; });
   await t('drop: a table with coordinates becomes a map', async () => { E.loadDoc(doc([])); await drop(new File(['name,lat,lon\nA,52.1,21.0\nB,51.2,20.1\nC,50.9,19.8'], 'sites.csv', { type: 'text/csv' })); await wait(800); return E.P().items.some(i => i.type === 'gis') || document.getElementById('toast').textContent; });
 
+  // ---- a long session: more object states than the memories hold
+  await t('2500 states of an object in one session', () => { E.loadDoc(doc([])); for (let i = 0; i < 2500; i++) { const it = SF.item('glacier', 0, 0, { len: 5 + i / 30 }); if (!(SF.nbox(it, E.D).width > 0)) return i; if (i % 5 === 0) SF.inner(it, E.L(), 'k' + i, {}); } return true; });
+
   // ---- drawings by a model
   const raw = `<svg viewBox="0 0 100 100"><script>1</script><defs><linearGradient id="g"><stop offset="0" stop-color="#f00"/></linearGradient></defs><g id="a"><rect x="10" y="10" width="40" height="80" fill="url('#g')" onclick="x()"/></g><g id="b"><circle cx="70" cy="50" r="20" fill="url(http://x.y/z)"/></g><image href="http://x.y/z.png"/></svg>`;
   await t('AI drawing: cleaned, but its own gradient stays', () => { const v = SF.AI.vector(raw, 'Test'); return !!v && !/script|onclick|http|<image/.test(v.m) && /url\(#ai\w+_g\)/.test(v.m) && v.lic === 'AI' || v; });

@@ -82,7 +82,8 @@ function body(it,L,u,assets){
  const o=SF.O[it.type];if(!o)return bad;const g=Ctx(u);try{const b=o.draw({...o.d,...it.p},g,L);return g.defs()+face(it,o,b.replace(/(\bid="|url\(#)ns/g,'$1'+u+'ns'))}catch(e){console.warn(it.type,e);return bad}}
 /* the typeface chosen for an object that has no such setting of its own */
 const face=(it,o,b)=>it.p.ff&&!SF.ownFace(o)?`<g font-family="${esc(it.p.ff)}">${b}</g>`:b;SF.ownFace=o=>!!o?.par?.some(q=>q[0]==='ff');
-const memo=new Map(),boxes=new Map(),/* the oldest quarter goes */trim=m=>{let n=m.size>>2;for(const k of m.keys()){if(!n--)break;m.delete(k)}};
+/* the oldest quarter goes; also used by SF.nbox below */
+const memo=new Map(),boxes=new Map(),trim=SF.trim=m=>{let n=m.size>>2;for(const k of m.keys()){if(!n--)break;m.delete(k)}};
 function inner(it,L,u,assets){
  const key=u+it.type+JSON.stringify(it.p)+L.paper+L.wash+L.ink+L.a+L.b+L.c+L.d;let b=memo.get(key);if(!b){b=body(it,L,u,assets);if(memo.size>500)trim(memo);if(!['icon','tex','part','gis'].includes(it.type)||assets?.[it.p.ic||it.p.k])memo.set(key,b)}
  const K=it.type==='slab'?'':L.look,words=it.type==='text'||it.type==='tex'||it.type==='link'||SF.O[it.type]?.g==='chart'||SF.O[it.type]?.g==='diagram';if(K==='flat')b=flat(b);const fx=K&&K!=='flat'&&!(K==='mono'&&it.type==='text')&&!(words&&K!=='mono'&&!(K==='sketch'&&it.type==='link')),tint=it.tint||(fx&&K==='mono'&&it.type!=='text'?L.a:'');
@@ -161,6 +162,6 @@ Object.assign(SF,{fontCss,LOOKS,shown,packFont,MASK,crop,pts,route,SIZES,BGS,HH,
 {
 /* World box of an item: natural box (remembered) moved by its transform */
 const mem=new Map(),q={};SF.freshBox=()=>mem.clear();
-SF.nbox=(it,d)=>{const k=it.type+JSON.stringify(it.p);let b=mem.get(k);if(!b){b=SF.natBox(it,SF.palOf(d),d.assets);if(mem.size>900)trim(mem);if(!['icon','tex','part','gis'].includes(it.type)||d.assets[it.p.ic||it.p.k])mem.set(k,b)}return b};
+SF.nbox=(it,d)=>{const k=it.type+JSON.stringify(it.p);let b=mem.get(k);if(!b){b=SF.natBox(it,SF.palOf(d),d.assets);if(mem.size>900)SF.trim(mem);if(!['icon','tex','part','gis'].includes(it.type)||d.assets[it.p.ic||it.p.k])mem.set(k,b)}return b};
 SF.wbox=(it,d,nb)=>{const b=nb||SF.nbox(it,d),a=(it.r||0)/57.29578,c=Math.cos(a)*it.s,s=Math.sin(a)*it.s,m=it.fx?-1:1,n=it.fy?-1:1;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[u,v]of[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]]){const X=it.x+u*m*c-v*n*s,Y=it.y+u*m*s+v*n*c;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}return{x:x0,y:y0,w:x1-x0,h:y1-y0,cx:(x0+x1)/2,cy:(y0+y1)/2}};
 }
